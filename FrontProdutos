@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Produtos</title>
+</head>
+
+<body>
+
+<h1>Produtos cadastrados</h1>
+
+<ul id="lista"></ul>
+
+<script src="script.js"></script>
+
+</body>
+</html>

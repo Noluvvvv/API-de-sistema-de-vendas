@@ -1,0 +1,31 @@
+from fastapi import APIRouter
+from database import SessionLocal
+
+import models
+import schemas
+
+router=APIRouter(
+    prefix="/produtos",
+    tags=["Produtos"]
+)
+
+@router.get("/")
+def listar_produtos():
+    db = SessionLocal()
+    produtos=db.query(models.Produto).all()
+    db.close()
+    return produtos
+@router.post("/")
+def criar_produto(produto: schemas.ProdutoCreate):
+    db = SessionLocal()
+    novo_produto = models.Produto(
+        nome=produto.nome,
+        preco=produto.preco,
+        estoque=produto.estoque
+    )
+    db.add(novo_produto)
+    db.commit()
+    db.refresh(novo_produto)
+    db.close()
+
+    return novo_produto

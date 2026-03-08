@@ -1,0 +1,18 @@
+// busca produtos da API
+fetch("http://127.0.0.1:8000/produtos")
+.then(res => res.json())
+.then(data => {
+
+    const lista = document.getElementById("lista")
+
+    data.forEach(produto => {
+
+        const item = document.createElement("li")
+
+        item.innerText = produto.nome + " - R$ " + produto.preco
+
+        lista.appendChild(item)
+
+    })
+
+})
